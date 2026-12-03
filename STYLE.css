@@ -1,0 +1,48 @@
+body{
+    font-family: 'Times New Roman', Times, serif;
+    margin: 8px;
+}
+.page-title{
+    background-color: lightgreen;
+    text-align: center;
+    margin:0;
+    padding:6px;
+}
+.filter-box{
+    border: 2px solid gray;
+    padding: 12px;
+    margin-top: 20px;
+}
+select, input, button{
+    font-size: 16px;
+    padding: 3px;
+}
+#search{
+    border-radius: 2px;
+}
+.table-title{
+    text-align: center;
+    margin: 20px 0 10px;
+    background-color: lightblue;
+}
+table{
+    width:100%;
+    border-collapse: collapse;
+}
+th,td{
+    border:1px #98d467;
+    text-align: center;
+    padding: 10px;
+}
+thead th{
+    background-color: aquamarine;
+    color: whitesmoke;
+    font-size: 24px;
+}
+tbody th{
+    background-color: #e6f5dc; 
+    font-size: 20px;
+}
+td{
+    background-color: #fbfef9;
+}

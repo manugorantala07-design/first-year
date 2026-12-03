@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Timetable - KLU</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;    
+            font-family: "Times New Roman", serif;
+            background-color: white;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 24px;
+            border-bottom: 2px solid #555;
+        }
+
+        .logo h1 {
+            margin: 0;
+            font-size: 38px;
+        }
+
+        .logo p {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: black;
+            margin-left: 20px;
+            font-size: 20px;
+        }
+
+        /* Main Heading */
+        h1.title {
+            text-align: center;
+            font-size: 36px;
+            margin: 10px 0;
+        }
+
+        hr {
+            margin: 8px;
+        }
+
+        /* Search Section */
+        .search-section {
+            display: flex;
+            justify-content: center;
+            align-items: end;
+            gap: 28px;
+            padding: 10px;
+        }
+
+        .search-section label {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        select {
+            width: 275px;
+            padding: 10px;
+            font-size: 18px;
+            border: 1px solid #555;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 30px;
+            font-size: 18px;
+            background-color: white;
+            border: 1px solid #555;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ddd;
+        }
+
+        /* Timetable */
+        h2 {
+            text-align: center;
+            font-size: 25px;
+            margin: 10px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            padding: 8px;
+        }
+
+        .showing {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1200px;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        th, td {
+            border: 1px solid #555;
+            padding: 10px 5px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        th {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        th:first-child,
+        td:first-child {
+            width: 90px;
+            font-weight: bold;
+        }
+
+        td {
+            height: 53px;
+        }
+
+        .subject {
+            text-align: left;
+            line-height: 1.5;
+            padding-left: 8px;
+            font-size: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .search-section {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+            }
+
+            header {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 16px;
+                margin-left: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body style="background-color: whitesmoke" > 
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <h1>KL UNIVERSITY</h1>
+            <p>Knowledge · Leadership </p>
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Timetable</a>
+            <a href="#">Logout</a>
+        </nav>
+    </header>
+    <h1 class="title">Faculty Timetable</h1>
+    <hr>
+    <div class="search-section">
+
+        <div>
+            <label>Academic year</label>
+            <select id="year">
+                <option>2026-2027</option>
+                <option>2025-2026</option>
+                <option>2024-2025</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Semesterid</label>
+            <select id="semester">
+                <option>Even Sem</option>
+                <option>Odd Sem</option>
+            </select>
+        </div>
+        <button onclick="searchTimetable()">Search</button>
+        <button onclick="resetTimetable()">Reset</button>
+    </div>
+    <hr>
+    <h2>Academic Timetable</h2>
+
+    <div class="table-container">
+
+        <p class="showing" id="showing">
+            Showing 1-5 of 5 items.
+        </p>
+
+        <table id="timetable">
+
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                    <th>4</th>
+                    <th>5</th>
+                    <th>6</th>
+                    <th>7</th>
+                    <th>8</th>
+                    <th>9</th>
+                    <th>10</th>
+                    <th>11</th>
+                    <th>12</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Mon</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="subject">
+                        26SC1204E-L - S15 MA -RoomNo-C009
+                    </td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="subject">26EC1101E-S -S16 RoomNo-R005</td>
+                    <td class="subject">26EC1101E-S -S16 RoomNo-R005</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+
+                <tr>
+                    <td>Tue</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="subject">
+                        26SC1203E-L - S15 MA -RoomNo-C108
+                    </td>
+                    <td class="subject">
+                        26SC1203E-L - S15 MA -RoomNo-C108
+                    </td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="subject">26EC1101E-S -S16 RoomNo-R005</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>Wed</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="subject">
+                        26SC1204E-L - S15 MA -RoomNo-C009
+                    </td>
+                    <td class="subject">
+                        26SC1204E-L - S15 MA -RoomNo-C009
+                    </td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="subject">26SC1203E-P - S15 A -RoomNo-F707-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+
+                <tr>
+                    <td>Thu</td>
+                    <td>-</td>
+                    <td class="subject">26SC1203E-L- S15 A -RoomNo-F707-</td>
+                    <td>-26SC1203E-L - S15 A -RoomNo-707</td>
+                    <td>-</td>
+                     <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="subject">
+                        26SC1204E-P - S15 A -RoomNo-F607
+                    </td>
+                    <td class="subject">
+                        26SC1204E-P - S15 A -RoomNo-F607
+                    </td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    
+                </tr>
+                <tr>
+                    <td>Fri</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="subject">26UC1204E-P - S16 A -RoomNo-F707-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="subject">
+                        26SC1204E-P - S15 A -RoomNo-F406
+                    </td>
+                    <td class="subject">
+                        26SC1204E-P - S15 A -RoomNo-F406
+                    </td>
+                    <td>-</td>
+                    <td>-</td>
+                   
+                </tr>
+                <tr>
+                    <td>Sat</td>
+                    
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="subject">
+                        26SC1204E-P - S15 A -RoomNo-F107
+                    </td>
+                    <td class="subject">
+                        26SC1204E-P - S15 A -RoomNo-F107
+                    </td>
+                    <td>-</td>
+                    <td>-</td>
+                     <td>-</td>
+                      <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+
+</body>
+</html>

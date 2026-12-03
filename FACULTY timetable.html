@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Timetable</title>
+
+    <style>
+        body {
+            margin: 5px;
+            border: 1px lightblue;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: lightgreen;
+            text-align: center;
+            font-size: 36px;
+            margin: 0;
+            padding: 5px;
+            border-bottom: 2px lightgreen;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: end;
+            gap: 20px;
+            padding: 8px;
+            flex-wrap: wrap;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        label {
+            color: mediumpurple;
+            font-weight: bold;
+        }
+
+        select {
+            width: 275px;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px gainsboro;
+            border-radius: 7px;
+            background-color: white;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 16px;S
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .search {
+            color: white;
+            background-color: navy;
+            border: 2px lightgrey;
+        }
+
+        .reset {
+            color: cornsilk;
+            background-color: mediumaquamarine;
+            border: 1px lightgrey;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            select {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Faculty Timetable</h1>
+
+    <div class="container">
+
+        <div class="field">
+            <label for="year">Academicyear</label>
+            <select id="year">
+                <option value="">Select Academic Year</option>
+                <option>2025-2026</option>
+                <option>2026-2027</option>
+                <option>2027-2028</option>
+                <option>2028-2029</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="semester">Semesterid</label>
+            <select id="semester">
+                <option value="">Select Semester</option>
+                <option>Odd Sem</option>
+                <option>Even Sem</option>
+                <option>Summer Term</option>
+            </select>
+        </div>
+
+        <button type="button" class="search"
+            onclick="alert('Search functionality will be added later!')">
+            Search
+        </button>
+
+        <button type="button" class="reset"
+            onclick="document.getElementById('year').selectedIndex=0;
+                     document.getElementById('semester').selectedIndex=0;">
+            Reset
+        </button>
+
+    </div>
+
+</body>
+</html>

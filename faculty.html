@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="STYLE.css">
+</head>
+<body>
+   <h1 class="page-title"><u>Faculty Time Table</u></h1>
+   <div class="filter-box">
+      <label> Academicyear</label> <br>
+      <select id="year">
+        <option value="">Select Academic Year</option>
+        <option>2026-2027</option>
+        <option>2027-2028</option>
+        
+      </select>
+      <br> <br>
+      <label> Semesterid</label> <br>
+      <select id="Semester">
+        <option value="">Select Semester</option>
+        <option>Odd Sem</option>
+        <option>Even Sem</option>
+        
+      </select>
+      <br> <br>
+      <input type="text" id="Search" placeholder="Search">
+      <button id="reset">Reset</button>
+
+   </div>
+   <h2 class="table-title">Academic Time Table</h2>
+   <table id="TimeTable">
+    <thead>
+        <tr>
+           <th>Day</th>
+           <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+           <th>6</th><th>7</th><th>8</th><th>9</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+        <th>Monday</th>
+        <td>26UC1202<br> C108</td>
+        <td>-</td>
+        <td>26SC1202<br>C118B</td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
+        <td>26MT1202<br>C108</td>
+        <td>-</td>
+    </tr>
+    <tr>
+        <th>Tuesday</th>
+        <td>26U1202<br> C108</td>
+        <td>-</td>
+        <td>26MT1202<br>C118B</td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
+        <td>26SC1204<br>C108</td>
+    </tr>
+    <tr>
+        <th>Wednesday</th>
+        <td>26MT1202<br> C108</td>
+        <td>-</td>
+        <td>26SC1202<br>C118B</td>
+        <td>-</td>
+        <td>-</td>
+        <td>26UC1202<br>C108</td>
+        <td>-</td>
+        <td>-</td>
+    </tr>
+    </tbody>
+   </table>
+   <script>
+    const searchBox = document.getElementById("search");
+    const resetBtn  = document.getElementById("reset");
+    const cells     = document.querySelectorAll("#timetable td");
+   </script>
+</body>
+</html>
