@@ -1,5 +1,0 @@
-GIT: 
-Global Information Tracker .
-GIT is a Distributed version control system.
-GITHUB is  a software used to store, retrieve, process, and exchange information.
- 
